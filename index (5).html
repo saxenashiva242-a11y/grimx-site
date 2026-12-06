@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRIMX ESPORTS | Tournament Arena</title>
+<meta name="description" content="Download GRIMX ESPORTS for Android. Join daily tournaments, compete fairly and earn rewards.">
+<meta name="theme-color" content="#08060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08060d;--glass:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--text:#f5f3fa;--muted:#9b96b0;--gold:#a97bff;--gold2:#dcc8ff;--violet:#6d3dff;--red:#ff3d5a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 85% -10%,rgba(124,77,255,.28),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(255,61,90,.14),transparent 60%),radial-gradient(800px 500px at 60% 110%,rgba(169,123,255,.12),transparent 60%)}
+h1,h2,h3,.brand,.btn{font-family:Outfit,Inter,sans-serif}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* floating nav */
+header{position:fixed;top:14px;left:0;right:0;z-index:30;padding:0 14px}
+.bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 22px;border:1px solid var(--line);background:rgba(12,9,20,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:99px}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:.5px;text-decoration:none}
+.brand i{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:.9rem;transition:color .2s}
+nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:1rem;text-decoration:none;padding:14px 28px;border-radius:99px;background:linear-gradient(135deg,var(--gold),#6d3dff);color:#ffffff;box-shadow:0 10px 40px -10px rgba(169,123,255,.6);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(169,123,255,.8)}
+.btn.sm{padding:9px 20px;font-size:.88rem}
+.btn.ghost{background:var(--glass);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--glass);padding:7px 16px;border-radius:99px;font-size:.82rem;color:var(--muted);margin-bottom:24px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.hero h1{font-size:clamp(3.2rem,9vw,6.6rem);font-weight:800;line-height:.95;letter-spacing:-2px;margin-bottom:22px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{display:block;background:linear-gradient(100deg,var(--gold2),var(--gold) 50%,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.lead{color:var(--muted);font-size:1.1rem;max-width:46ch;margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.checks{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;color:var(--muted);font-size:.88rem}
+.checks b{color:var(--gold);margin-right:6px}
+
+.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.ring{position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle,rgba(124,77,255,.3),transparent 65%)}
+.ring.r2{width:540px;height:540px;border-style:dashed;opacity:.5}
+.phone{position:relative;width:250px;aspect-ratio:9/18.5;border-radius:38px;padding:8px;background:linear-gradient(160deg,#3a3550,#0b0912);box-shadow:0 40px 90px -20px rgba(124,77,255,.6),0 0 0 1px var(--line);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.screen{height:100%;border-radius:30px;background:linear-gradient(180deg,#1b1530,#0c0916);padding:34px 14px 14px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden}
+.screen::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:99px;background:#000}
+.screen h4{font-family:Outfit,sans-serif;font-size:1rem;display:flex;justify-content:space-between}
+.screen h4 em{font-style:normal;color:var(--gold);font-size:.75rem}
+.mt{display:flex;justify-content:space-between;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.72rem;color:var(--muted)}
+.mt strong{display:block;color:var(--text);font-size:.82rem;font-family:Outfit,sans-serif}
+.mt span{background:rgba(169,123,255,.15);color:var(--gold);padding:4px 11px;border-radius:99px;font-weight:600}
+.screen .go{margin-top:auto;text-align:center;padding:12px;border-radius:14px;background:linear-gradient(135deg,var(--gold),#6d3dff);color:#ffffff;font-family:Outfit,sans-serif;font-weight:700}
+.chip{position:absolute;background:rgba(14,10,24,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-size:.78rem;color:var(--muted);animation:float 7s ease-in-out infinite}
+.chip b{display:block;color:var(--text);font-family:Outfit,sans-serif;font-size:1rem}
+.chip.a{left:-6px;top:90px;animation-delay:-2s}
+.chip.b{right:-6px;bottom:100px;animation-delay:-4s}
+
+/* marquee */
+.strip{border-block:1px solid var(--line);background:var(--glass);overflow:hidden;padding:18px 0}
+.strip div{display:flex;gap:56px;width:max-content;animation:slide 28s linear infinite;font-family:Outfit,sans-serif;font-weight:600;letter-spacing:3px;color:var(--muted);font-size:.95rem;white-space:nowrap}
+.strip b{color:var(--gold);font-weight:600}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:100px 0}
+.sh{max-width:620px;margin-bottom:48px}
+.sh small{color:var(--gold);font-weight:500;font-size:.9rem}
+.sh h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-1px;line-height:1.1;margin:8px 0 12px}
+.sh p{color:var(--muted)}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mode{display:block;text-decoration:none;position:relative;padding:28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));transition:transform .25s,border-color .25s}
+.mode:hover{transform:translateY(-6px);border-color:rgba(169,123,255,.5)}
+.mode .ic{width:52px;height:52px;display:grid;place-items:center;font-size:1.5rem;border-radius:16px;background:rgba(169,123,255,.1);border:1px solid rgba(169,123,255,.25);margin-bottom:20px}
+.mode h3{font-size:1.3rem;font-weight:600;margin-bottom:6px}
+.mode p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.mode span{color:var(--gold);font-size:.88rem;font-weight:500}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cell{padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--glass);position:relative;overflow:hidden}
+.cell:nth-child(1){grid-column:span 4;background:radial-gradient(400px 200px at 90% 0,rgba(124,77,255,.3),transparent),var(--glass);min-height:230px}
+.cell:nth-child(2){grid-column:span 2}
+.cell:nth-child(3){grid-column:span 2}
+.cell:nth-child(4){grid-column:span 4;background:radial-gradient(400px 200px at 10% 100%,rgba(169,123,255,.18),transparent),var(--glass)}
+.cell h3{font-size:1.5rem;font-weight:600;margin-bottom:8px}
+.cell p{color:var(--muted);max-width:42ch}
+.cell .big{font-family:Outfit,sans-serif;font-size:3rem;font-weight:800;color:var(--gold);line-height:1;margin-bottom:12px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--glass);counter-increment:s}
+.step::before{content:"0" counter(s);font-family:Outfit,sans-serif;font-weight:700;font-size:2.4rem;color:var(--gold);display:block;margin-bottom:12px}
+.step h3{font-size:1.2rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+
+.shots{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.shots>*{flex:0 0 210px;aspect-ratio:9/18;border-radius:26px;scroll-snap-align:start}
+.shots div{border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:.85rem;background:var(--glass)}
+.shots img{width:210px;object-fit:cover;border:1px solid var(--line)}
+
+.dl{text-align:center;padding:80px 28px;border-radius:36px;border:1px solid rgba(169,123,255,.3);background:radial-gradient(600px 300px at 50% 0,rgba(169,123,255,.2),transparent 70%),radial-gradient(500px 300px at 50% 110%,rgba(124,77,255,.3),transparent 70%),var(--glass)}
+.dl h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:12px}
+.dl p{color:var(--muted);margin-bottom:30px}
+.dl small{display:block;margin-top:18px;color:var(--muted);font-size:.85rem}
+
+details{border:1px solid var(--line);background:var(--glass);border-radius:16px;padding:18px 22px;margin-bottom:10px;max-width:760px}
+summary{cursor:pointer;font-weight:500;font-family:Outfit,sans-serif;font-size:1.05rem}
+details p{color:var(--muted);margin-top:10px;font-size:.94rem}
+
+footer{border-top:1px solid var(--line);padding:40px 0 100px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 36px;justify-content:space-between;align-items:center}
+.links,.soc{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+
+.sticky{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;padding:10px 12px 10px 20px;border-radius:99px;border:1px solid var(--line);background:rgba(12,9,20,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);align-items:center;justify-content:space-between}
+.sticky b{font-family:Outfit,sans-serif}
+
+@media(max-width:860px){
+  .hero{padding-top:110px}
+  .hero .wrap,.modes,.steps{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .cell:nth-child(n){grid-column:auto}
+  nav a:not(.btn){display:none}
+  .stage{min-height:460px}
+  .ring{width:320px;height:320px}.ring.r2{width:400px;height:400px}
+  .chip.a{left:0}.chip.b{right:0}
+  .sticky{display:flex}
+  section{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">GRIMX<i> ESPORTS</i></a>
+    <nav>
+      <a href="#modes">Game modes</a>
+      <a href="#why">Why GRIMX</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn sm" href="#" data-apk>Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill"><i></i> Your next match starts here</div>
+      <h1>GRIMX<span>ESPORTS</span></h1>
+      <p class="lead">Play. Compete. Win. Join tournaments, compete fairly and earn rewards in one clean mobile app.</p>
+      <div class="cta">
+        <a class="btn" href="#" data-apk>↓ Download APK</a>
+        <a class="btn ghost" href="#modes">Explore modes ↗</a>
+      </div>
+      <div class="checks"><span><b>✓</b>Daily tournaments</span><span><b>✓</b>Built for mobile</span><span><b>✓</b>Free to install</span></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="ring r2"></div><div class="ring"></div>
+      <div class="phone"><div class="screen">
+        <h4>Tournaments <em>LIVE</em></h4>
+        <div class="mt"><div><strong>Squad Battle</strong>9:00 AM</div><span>Join</span></div>
+        <div class="mt"><div><strong>Solo Arena</strong>11:00 AM</div><span>Join</span></div>
+        <div class="mt"><div><strong>Duo Battles</strong>1:00 PM</div><span>Join</span></div>
+        <div class="go">Play now</div>
+      </div></div>
+      <div class="chip a"><b>#128</b>Your rank</div>
+      <div class="chip b"><b>Next in <span id="cd">--:--:--</span></b>Squad Battle</div>
+    </div>
+  </div>
+</div>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>PLAY</span><b>◆</b><span>COMPETE</span><b>◆</b><span>WIN</span><b>◆</b><span>ALL SKILL LEVELS</span><b>◆</b><span>FAST ACCESS</span><b>◆</b><span>BUILT FOR MOBILE</span><b>◆</b>
+  <span>PLAY</span><b>◆</b><span>COMPETE</span><b>◆</b><span>WIN</span><b>◆</b><span>ALL SKILL LEVELS</span><b>◆</b><span>FAST ACCESS</span><b>◆</b><span>BUILT FOR MOBILE</span><b>◆</b>
+</div></div>
+
+<section id="modes">
+  <div class="wrap">
+    <div class="sh"><small>Choose your battleground</small><h2>Explore game modes</h2><p>Pick a mode and get ready for the next lobby.</p></div>
+    <div class="modes">
+      <a class="mode" href="#" data-apk><div class="ic">🎯</div><h3>Squad</h3><p>Drop in with your team and play your strategy on the full map.</p><span>Explore mode ↗</span></a>
+      <a class="mode" href="#" data-apk><div class="ic">♛</div><h3>Solo arena</h3><p>Step in alone and test your individual game sense.</p><span>Explore mode ↗</span></a>
+      <a class="mode" href="#" data-apk><div class="ic">⚔</div><h3>Duo battles</h3><p>Team up with a partner and coordinate every move.</p><span>Explore mode ↗</span></a>
+      <a class="mode" href="#" data-apk><div class="ic">⚡</div><h3>Quick match</h3><p>Short, fast lobbies for players who like action now.</p><span>Explore mode ↗</span></a>
+      <a class="mode" href="#" data-apk><div class="ic">🎮</div><h3>Close combat</h3><p>Bring your aim and reflexes into tight, fast fights.</p><span>Explore mode ↗</span></a>
+      <a class="mode" href="#" data-apk><div class="ic">✦</div><h3>Custom rooms</h3><p>Check the app for room and tournament listings.</p><span>Explore mode ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><small>Made for players</small><h2>More focus. Less friction.</h2><p>A clean place to follow your tournament journey.</p></div>
+    <div class="bento">
+      <div class="cell"><h3>Skill-based tournaments</h3><p>Join the action, own the match and climb the leaderboard. Your skill decides the result.</p></div>
+      <div class="cell"><div class="big">30s</div><h3>Quick sign-up</h3><p>Create your account fast with Google login.</p></div>
+      <div class="cell"><div class="big">24/7</div><h3>Support</h3><p>Help is always one message away.</p></div>
+      <div class="cell"><h3>Fair play first</h3><p>Anti-cheat checks and clear rules keep every lobby level, so you can focus on winning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><small>Quick setup</small><h2>Install in three steps</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Download</h3><p>Tap the download button and save the APK file.</p></div>
+      <div class="step"><h3>Allow install</h3><p>If Android blocks it, allow “Install unknown apps” for your browser in Settings.</p></div>
+      <div class="step"><h3>Open and play</h3><p>Open the file, tap Install, sign in and join a match.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><small>Inside the app</small><h2>App screens</h2></div>
+    <div class="shots">
+      <!-- Replace each box with: <img src="screens/1.webp" alt="Home screen"> -->
+      <div>Screenshot 1</div><div>Screenshot 2</div><div>Screenshot 3</div><div>Screenshot 4</div>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:20px">
+  <div class="wrap">
+    <div class="dl">
+      <h2>Download GRIMX ESPORTS</h2>
+      <p>Built for real players. Built for fair play.</p>
+      <a class="btn" href="#" data-apk>↓ Download APK</a>
+      <small>Version 1.0 · Android 6.0+ · 34.9 MB · iOS coming soon</small>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><h2>Questions</h2></div>
+    <details><summary>Is the app free?</summary><p>Yes. Downloading and installing is free.</p></details>
+    <details><summary>Why does Android show a warning?</summary><p>The app is installed from a file, not the Play Store, so Android shows a standard warning. Allow installs from your browser and continue.</p></details>
+    <details><summary>Is it on iPhone?</summary><p>Not yet. iOS is planned.</p></details>
+    <details><summary>How do I get help?</summary><p>Use the contact links in the footer.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 GRIMX ESPORTS. All rights reserved.</div>
+    <div class="soc">
+      <a href="#" data-link="whatsapp">WhatsApp</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="instagram">Instagram</a><a href="#" data-link="youtube">YouTube</a>
+    </div>
+    <div class="links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<div class="sticky"><b>GRIMX ESPORTS</b><a class="btn sm" href="#" data-apk>↓ Download</a></div>
+
+<script>
+  // ===== EDIT HERE =====
+  var APK_URL = "https://github.com/saxenashiva242-a11y/GRIMX-ESPORTS-/releases/download/Shiva/GRIMX.ESPORTS.apk";
+  var LINKS = { whatsapp:"#", telegram:"#", instagram:"#", youtube:"#" }; // paste your social links
+  var NEXT_MATCH_HOUR = 9; // 9 = 9:00 AM visitor local time
+
+  document.querySelectorAll("[data-apk]").forEach(function(a){ a.href = APK_URL; });
+  document.querySelectorAll("[data-link]").forEach(function(a){
+    var u = LINKS[a.getAttribute("data-link")];
+    if (u && u !== "#") { a.href = u; a.target = "_blank"; a.rel = "noopener"; } else { a.style.display = "none"; }
+  });
+  var cd = document.getElementById("cd");
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var now = new Date(), t = new Date();
+    t.setHours(NEXT_MATCH_HOUR, 0, 0, 0);
+    if (t <= now) t.setDate(t.getDate() + 1);
+    var d = Math.floor((t - now) / 1000);
+    cd.textContent = p(Math.floor(d / 3600)) + ":" + p(Math.floor(d % 3600 / 60)) + ":" + p(d % 60);
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
